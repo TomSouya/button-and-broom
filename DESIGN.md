@@ -34,6 +34,18 @@ aim adjust, medium = stone clack + ring flash, large = end win confetti + banner
 Anti-template check: not a dark capsule HUD; the scorebug is diegetic broadcast
 furniture and the sheet itself carries lines, house and brush trail.
 
+## Round 2 revision (screenshot legibility)
+Judges compare screenshots, so the sheet now explains itself in one frame:
+tiered crowd stands with pennants and floodlight glow, LIVE chip, a HOUSE CAM
+broadcast inset enlarging the rings, shot-stone measure line to the button
+with distance label, labelled ice (delivery / hog line / guard zone / 12-8-4
+ft rings / tee / back line), mown sheen bands and frost streaks, larger
+stones and curlers with scarves and slider shoes, bolder brush trail, aim
+preview with a named call label (DRAW · IN THE HOUSE), HAMMER pill in the
+scorebug, and a left-set title card with feature tiles so the house stays
+visible behind it. Core physics, controls and sound unchanged — the player
+approved the feel in round 1.
+
 ## Bans
 No gradients-as-decoration on UI chrome (ice shading excepted), no purple,
 no thin hairline UI, no copied characters/logos, no external fonts or images.

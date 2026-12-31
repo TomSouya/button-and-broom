@@ -14,8 +14,10 @@ curl harder as they slow, collide with clacks and squash, knock rivals out
 of the house, and vanish past the back line. The AI reads the house: it
 draws to the button, guards its shot stone and calls takeouts when you sit
 shot. A broadcast scorebug tracks end, hammer, stone pips and the
-end-by-end grid; synthesized WebAudio covers slide, clack, sweep scrub and
-the win jingle. No network requests, no external assets.
+end-by-end grid, a HOUSE CAM inset enlarges the rings, and a measure line
+calls the shot stone's distance to the button; synthesized WebAudio covers
+slide, clack, sweep scrub and the win jingle. No network requests, no
+external assets.
 
 ## Run it
 

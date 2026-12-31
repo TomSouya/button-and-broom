@@ -14,8 +14,10 @@
 // squash, knock rivals out of the house, and are removed past the back line.
 // The AI reads the house: it draws to the button, guards its shot stone, and
 // calls takeouts when you sit shot, with human-like error. A broadcast
-// scorebug shows end, hammer, stone pips and the end-by-end grid; synthesized
-// WebAudio covers slide, clack, sweep scrub and the win jingle.
+// scorebug shows end, hammer, stone pips and the end-by-end grid, a HOUSE CAM
+// inset enlarges the rings, and a measure line calls the shot stone's
+// distance to the button; synthesized WebAudio covers slide, clack, sweep
+// scrub and the win jingle.
 //
 // Screenshots of real play (title, sweeping a draw home, aiming a takeout at a
 // crowded house, end summary) are in screenshots/.
@@ -43,6 +45,7 @@ const markers = [
   'Button & Broom', 'HOUSE', 'HACK', 'HOG LINE', 'brush trail',
   'aiThrow', 'takeout', 'guard', 'hammer', 'shootout', 'endScore',
   'SWEEP! SWEEP!', 'scorebug', 'stepPhysics', 'curl', 'settling',
+  'HOUSE CAM', 'GUARD ZONE', 'drawHouseCam', 'drawShotMeasure',
 ];
 for (const marker of markers) {
   if (!pageText.includes(marker)) {
