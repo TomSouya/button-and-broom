@@ -86,7 +86,16 @@ button:disabled{opacity:.38; cursor:default}
 /* title card sits left so the sheet, house and captains stay visible */
 #titleOv{justify-content:flex-start; background:linear-gradient(90deg, rgba(8,24,48,.62), rgba(8,24,48,.08) 58%, rgba(8,24,48,0))}
 #titleOv .card{max-width:452px; margin-left:clamp(0px,3vw,40px); text-align:left; padding:18px 26px}
-#titleOv .card h1{font-size:clamp(32px,5.2vw,46px)}
+#titleOv .card h1{font-size:clamp(34px,5.6vw,52px)}
+/* title lockup: AND runs down the left, spanning both word lines */
+.titleLockup{display:flex; align-items:stretch; gap:14px; margin:2px 0 4px}
+.titleLockup .and{display:flex; align-items:center; justify-content:center; flex:none;
+  writing-mode:vertical-rl; transform:rotate(180deg);
+  background:var(--ink); color:var(--gold); border-radius:9999px; padding:10px 5px;
+  font-size:15px; font-weight:900; letter-spacing:.42em; text-indent:.42em;
+  box-shadow:0 4px 0 rgba(20,33,61,.35)}
+.titleLockup .words{display:flex; flex-direction:column; justify-content:center; line-height:.98}
+.titleLockup .words span{display:block}
 .matchup{display:flex; align-items:center; gap:8px; margin:10px 0 2px; font-weight:900; letter-spacing:.06em; font-size:13px}
 .matchup .side{border-radius:9999px; padding:5px 12px; color:#fff}
 .matchup .side.r{background:var(--red); box-shadow:0 3px 0 var(--red-dark)}
@@ -107,6 +116,7 @@ button:disabled{opacity:.38; cursor:default}
 .card .feats b{display:block; font-size:14px; letter-spacing:.04em}
 .card .feats .fr{color:var(--red)} .card .feats .fb{color:var(--blue-dark)}
 @media (max-width:760px){ #titleOv{justify-content:center} #titleOv .card{margin-left:0; text-align:center}
+  .titleLockup{justify-content:center} .titleLockup .words{text-align:left}
   #titleOv .card p{margin-left:auto} #titleOv .card .keys{justify-content:center} }
 #finalScore{font-size:clamp(40px,9vw,72px); font-weight:900; font-variant-numeric:tabular-nums}
 #finalScore .r{color:var(--red)} #finalScore .b{color:var(--blue)}
@@ -139,7 +149,7 @@ button:disabled{opacity:.38; cursor:default}
     <div class="overlay" id="titleOv">
       <div class="card">
         <div class="sub">THE ROARING GAME · 4 ENDS · 6 STONES</div>
-        <h1><span class="r">BUTTON</span> &amp;<br><span class="b">BROOM</span></h1>
+        <h1 class="titleLockup" aria-label="Button and Broom"><span class="and" aria-hidden="true">AND</span><span class="words"><span class="r">BUTTON</span><span class="b">BROOM</span></span></h1>
         <div class="matchup"><span class="side r">● YOU · RED</span><span class="vs">VS</span><span class="side b">BLUE · AI RIVAL ●</span></div>
         <p>Out-draw, out-guard and out-sweep Blue. Closest stone to the button scores —
            every stone nearer than Blue's best counts. Hammer throws last.</p>
