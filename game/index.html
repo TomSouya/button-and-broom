@@ -87,19 +87,18 @@ button:disabled{opacity:.38; cursor:default}
 #titleOv{justify-content:flex-start; background:linear-gradient(90deg, rgba(8,24,48,.62), rgba(8,24,48,.08) 58%, rgba(8,24,48,0))}
 #titleOv .card{max-width:452px; margin-left:clamp(0px,3vw,40px); text-align:left; padding:18px 26px}
 #titleOv .card h1{font-size:clamp(34px,5.6vw,52px)}
-/* title lockup per hand sketch: near-square left box tiled by three letters —
-   a big upright A filling the left half top-to-bottom, N lying rotated 90deg
-   in the top-right, D lying rotated 90deg in the bottom-right; right side is
-   BUTTON over BROOM in full-width boxes (BROOM set larger, not letterspaced) */
+/* title lockup per hand sketch glyphs: A tall, sharp and narrow (scaleX down,
+   scaleY up) filling left box height; N lying rotated 90deg as a Z, same
+   horizontal length as D; D upright but stretched wide and flat (scaleX up) */
 .titleLockup{display:grid; grid-template-columns:38% 1fr; align-items:stretch; gap:10px;
   margin:2px 0 4px; width:100%; container-type:inline-size}
 .titleLockup .and{position:relative; aspect-ratio:1/1; min-width:0; overflow:hidden;
   background:var(--ink); color:var(--gold); border-radius:18px;
   box-shadow:0 4px 0 rgba(20,33,61,.35)}
 .titleLockup .and i{position:absolute; font-style:normal; font-weight:900; line-height:1}
-.titleLockup .and .la{left:1%; top:50%; transform:translateY(-53%); font-size:31cqw}
-.titleLockup .and .ln{left:76%; top:25%; transform:translate(-50%,-50%) rotate(90deg); font-size:16cqw}
-.titleLockup .and .ld{left:76%; top:75%; transform:translate(-50%,-50%) rotate(90deg); font-size:16cqw}
+.titleLockup .and .la{left:-2%; top:50%; transform:translateY(-52%) scaleX(.52) scaleY(1.18); transform-origin:left center; font-size:33cqw}
+.titleLockup .and .ln{left:73%; top:25%; transform:translate(-50%,-50%) rotate(90deg) scaleY(1.05); font-size:19cqw}
+.titleLockup .and .ld{left:73%; top:75%; transform:translate(-50%,-50%) scaleX(1.85) scaleY(.92); font-size:15cqw}
 .titleLockup .words{display:flex; min-width:0; flex-direction:column; gap:10px; line-height:1}
 .titleLockup .words span{flex:1; display:flex; align-items:center; justify-content:center;
   background:var(--ice); border-radius:18px; padding:8px 0; white-space:nowrap}
