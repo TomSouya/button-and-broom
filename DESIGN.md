@@ -46,6 +46,15 @@ scorebug, and a left-set title card with feature tiles so the house stays
 visible behind it. Core physics, controls and sound unchanged — the player
 approved the feel in round 1.
 
+## Round 3 revision (first-screen density)
+Championship lettering moved onto a dark gold-trimmed board pill so crowd and
+pennants never clip it; HOUSE CAM enlarged with a live COUNTING NOW footer
+(counting team, points, stone number); aim call label lifted clear of the
+shot-stone label with a dashed leader line; sheet gains distance ticks and a
+SHEET A label; title card compacted with a YOU vs BLUE matchup strip so more
+house shows; end and final cards carry a full end-by-end score table.
+Core physics, controls and sound still unchanged.
+
 ## Bans
 No gradients-as-decoration on UI chrome (ice shading excepted), no purple,
 no thin hairline UI, no copied characters/logos, no external fonts or images.

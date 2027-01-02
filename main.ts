@@ -45,7 +45,7 @@ const markers = [
   'Button & Broom', 'HOUSE', 'HACK', 'HOG LINE', 'brush trail',
   'aiThrow', 'takeout', 'guard', 'hammer', 'shootout', 'endScore',
   'SWEEP! SWEEP!', 'scorebug', 'stepPhysics', 'curl', 'settling',
-  'HOUSE CAM', 'GUARD ZONE', 'drawHouseCam', 'drawShotMeasure',
+  'HOUSE CAM', 'GUARD ZONE', 'drawHouseCam', 'drawShotMeasure', 'COUNTING:', 'scoreTableHTML',
 ];
 for (const marker of markers) {
   if (!pageText.includes(marker)) {

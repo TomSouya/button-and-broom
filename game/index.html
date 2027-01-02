@@ -85,8 +85,19 @@ button:disabled{opacity:.38; cursor:default}
 .card .ghost{background:#fff; color:var(--ink); box-shadow:0 5px 0 #B9CFE2; margin-left:10px}
 /* title card sits left so the sheet, house and captains stay visible */
 #titleOv{justify-content:flex-start; background:linear-gradient(90deg, rgba(8,24,48,.62), rgba(8,24,48,.08) 58%, rgba(8,24,48,0))}
-#titleOv .card{max-width:500px; margin-left:clamp(0px,4vw,54px); text-align:left; padding:20px 30px}
-#titleOv .card h1{font-size:clamp(32px,5.6vw,48px)}
+#titleOv .card{max-width:452px; margin-left:clamp(0px,3vw,40px); text-align:left; padding:18px 26px}
+#titleOv .card h1{font-size:clamp(32px,5.2vw,46px)}
+.matchup{display:flex; align-items:center; gap:8px; margin:10px 0 2px; font-weight:900; letter-spacing:.06em; font-size:13px}
+.matchup .side{border-radius:9999px; padding:5px 12px; color:#fff}
+.matchup .side.r{background:var(--red); box-shadow:0 3px 0 var(--red-dark)}
+.matchup .side.b{background:var(--blue); box-shadow:0 3px 0 var(--blue-dark)}
+.matchup .vs{opacity:.55}
+.scoreTable{display:grid; grid-template-columns:64px repeat(4,1fr) 52px; gap:4px; margin:14px 0 4px;
+  font-weight:900; font-variant-numeric:tabular-nums; font-size:14px}
+.scoreTable div{background:var(--ice); border-radius:9px; padding:7px 0}
+.scoreTable .hd{background:var(--ink); color:#fff; font-size:11px; letter-spacing:.1em}
+.scoreTable .rt{color:var(--red)} .scoreTable .bt{color:var(--blue-dark)}
+.scoreTable .tot{background:var(--gold)}
 #titleOv .card p{margin:8px 0}
 #titleOv .card .keys{margin:10px 0 14px}
 #titleOv .card p{margin-left:0}
@@ -129,6 +140,7 @@ button:disabled{opacity:.38; cursor:default}
       <div class="card">
         <div class="sub">THE ROARING GAME · 4 ENDS · 6 STONES</div>
         <h1><span class="r">BUTTON</span> &amp;<br><span class="b">BROOM</span></h1>
+        <div class="matchup"><span class="side r">● YOU · RED</span><span class="vs">VS</span><span class="side b">BLUE · AI RIVAL ●</span></div>
         <p>Out-draw, out-guard and out-sweep Blue. Closest stone to the button scores —
            every stone nearer than Blue's best counts. Hammer throws last.</p>
         <div class="feats">
@@ -149,6 +161,7 @@ button:disabled{opacity:.38; cursor:default}
       <div class="card">
         <div class="sub" id="endSub">END 1 COMPLETE</div>
         <h1 id="endTitle">Red scores 2!</h1>
+        <div class="scoreTable" id="endTable"></div>
         <p id="endText"></p>
         <button class="big" id="nextBtn">NEXT END →</button>
       </div>
@@ -159,6 +172,7 @@ button:disabled{opacity:.38; cursor:default}
         <div class="sub">FULL TIME</div>
         <h1 id="finalTitle">🏆 You win!</h1>
         <div id="finalScore"><span class="r">0</span> — <span class="b">0</span></div>
+        <div class="scoreTable" id="finalTable"></div>
         <p id="finalText"></p>
         <button class="big" id="againBtn">↻ &nbsp;REMATCH</button>
       </div>
@@ -441,6 +455,17 @@ function endScore(){
   return { team: win, points: live.filter(s => s.team === win && s.d < rivalBest).length };
 }
 
+function scoreTableHTML(){
+  const cell = (team, i) => {
+    const e = S.endScores[i];
+    if (!e) return '<div>—</div>';
+    return `<div>${e.team === team ? e.points : 0}</div>`;
+  };
+  let h = '<div class="hd">TEAM</div>' + [1,2,3,4].map(i => `<div class="hd">END ${i}</div>`).join('') + '<div class="hd">TOTAL</div>';
+  h += '<div class="rt">● YOU</div>' + [0,1,2,3].map(i => cell('red', i)).join('') + `<div class="tot">${S.score.red}</div>`;
+  h += '<div class="bt">● BLUE</div>' + [0,1,2,3].map(i => cell('blue', i)).join('') + `<div class="tot">${S.score.blue}</div>`;
+  return h;
+}
 function finishEnd(){
   if (S.shootout) return finishShootout();
   const { team, points } = endScore();
@@ -455,6 +480,7 @@ function finishEnd(){
   document.getElementById('endText').textContent =
     team ? `${teamName(S.hammer)} ${S.hammer === 'red' ? 'have' : 'has'} hammer ${last ? '— that was the match!' : 'in the next end.'}`
          : `No score — ${teamName(S.hammer)} keep${S.hammer === 'red' ? '' : 's'} hammer.`;
+  document.getElementById('endTable').innerHTML = scoreTableHTML();
   document.getElementById('nextBtn').textContent = last ? 'SEE RESULT →' : `END ${S.end + 1} →`;
   S.mode = 'endSummary';
   show('endOv'); syncDeck();
@@ -472,6 +498,7 @@ function showFinal(win, shootout){
   document.getElementById('finalTitle').textContent = win === 'red' ? '🏆 You win the match!' : 'Blue takes the match';
   document.getElementById('finalScore').innerHTML =
     `<span class="r">${S.score.red}</span> — <span class="b">${S.score.blue}</span>`;
+  document.getElementById('finalTable').innerHTML = scoreTableHTML();
   document.getElementById('finalText').textContent = shootout
     ? 'Dead level after four ends — decided by a one-stone shootout to the button.'
     : (win === 'red' ? 'Champion of the sheet. The broom is yours.' : 'So close. Sweep harder in the rematch!');
@@ -571,19 +598,20 @@ function drawArena(){
       }
     }
   }
-  // hanging flags: red / gold / blue pennants over the far stand
+  // hanging flags: red / gold / blue pennants tucked above the board
   for (let i = 0; i < 9; i++){
     const x = 300 + i * 85, sway = Math.sin(S.time * 1.8 + i) * 3;
     ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(x, 84); ctx.lineTo(x + sway, 96); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x + sway, 96); ctx.lineTo(x + 34 + sway, 102); ctx.lineTo(x + sway, 112);
+    ctx.beginPath(); ctx.moveTo(x, 78); ctx.lineTo(x + sway, 86); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x + sway, 86); ctx.lineTo(x + 30 + sway, 91); ctx.lineTo(x + sway, 99);
     ctx.closePath(); ctx.fillStyle = ['#E60012','#FFD200','#0099FF'][i % 3]; ctx.fill();
   }
-  // board lettering between stands and sheet
+  // championship board: dark pill with gold trim so lettering never fights crowd
   ctx.textAlign = 'center';
-  ctx.font = '900 24px "Arial Rounded MT Bold",system-ui,sans-serif';
-  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillText('★ BUTTON & BROOM CHAMPIONSHIP ★', W / 2 + 2, 109);
-  ctx.fillStyle = '#FFD200'; ctx.fillText('★ BUTTON & BROOM CHAMPIONSHIP ★', W / 2, 107);
+  rr(W / 2 - 318, 86, 636, 34, 17); ctx.fillStyle = '#0A1F42'; ctx.fill();
+  ctx.strokeStyle = '#FFD200'; ctx.lineWidth = 2.5; ctx.stroke();
+  ctx.font = '900 23px "Arial Rounded MT Bold",system-ui,sans-serif';
+  ctx.fillStyle = '#FFD200'; ctx.fillText('★ BUTTON & BROOM CHAMPIONSHIP ★', W / 2, 110);
   ctx.font = '900 17px system-ui,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.82)';
   ctx.fillText('DRAW  ·  GUARD  ·  TAKEOUT  ·  SWEEP!  SWEEP!  SWEEP!', W / 2, H - 92);
   // live broadcast chip, top-left of the bowl
@@ -624,6 +652,14 @@ function drawIce(){
   ctx.fillText('GUARD ZONE', (HOG_X + HOUSE.x - RINGS[0]) / 2, ICE.y + ICE.h - 18);
   ctx.fillStyle = 'rgba(20,33,61,.5)';
   ctx.fillText('DELIVERY', 300, ICE.y + ICE.h - 18);
+  ctx.fillText('SHEET A', 392, ICE.y + 30);
+  // distance ticks along the top of the sheet, hack to house
+  ctx.font = '900 11px system-ui,sans-serif'; ctx.fillStyle = 'rgba(20,33,61,.45)';
+  for (let i = 1; i <= 5; i++){
+    const tx = HACK.x + (HOUSE.x - HACK.x) * i / 6;
+    ctx.fillRect(tx - 1.5, ICE.y + 8, 3, 12);
+    if (Math.abs(tx - HOG_X) > 34) ctx.fillText((i * 15) + ' FT', tx, ICE.y + 36);
+  }
   // centre line + hog line + back line
   ctx.strokeStyle = 'rgba(0,153,255,.4)'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(ICE.x, HOUSE.y); ctx.lineTo(ICE.x + ICE.w, HOUSE.y); ctx.stroke();
@@ -763,9 +799,13 @@ function drawAim(){
     const label = powerWord(S.aim.power) + (inHouse ? ' · IN THE HOUSE' : '');
     ctx.font = '900 15px system-ui,sans-serif';
     const w = ctx.measureText(label).width + 26;
-    const lx = Math.max(ICE.x + w / 2 + 6, Math.min(ICE.x + ICE.w - w / 2 - 6, stop.x));
-    const ly = Math.max(ICE.y + 44, stop.y - 46);
+    const lx = Math.max(ICE.x + w / 2 + 6, Math.min(ICE.x + ICE.w - w / 2 - 6, stop.x - 58));
+    const ly = Math.max(ICE.y + 44, stop.y - 92);
+    ctx.strokeStyle = 'rgba(230,0,18,.75)'; ctx.lineWidth = 3; ctx.setLineDash([5, 5]);
+    ctx.beginPath(); ctx.moveTo(lx + 30, ly + 15); ctx.lineTo(stop.x, stop.y - STONE_R - 8); ctx.stroke();
+    ctx.setLineDash([]);
     rr(lx - w / 2, ly - 17, w, 30, 15); ctx.fillStyle = '#E60012'; ctx.fill();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 3; ctx.stroke();
     ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(label, lx, ly + 4);
   }
   // ghost stone at hack
@@ -811,8 +851,8 @@ function drawShotMeasure(){
 function drawHouseCam(){
   // broadcast inset: enlarged house so every stone in the rings is readable
   if (S.mode === 'title') return;
-  const bx = 20, by = 122, bw = 232, bh = 168, cx = bx + bw / 2, cy = by + bh / 2 + 8;
-  const zoom = 0.62;
+  const bx = 18, by = 124, bw = 272, bh = 204, cx = bx + bw / 2, cy = by + bh / 2 + 2;
+  const zoom = 0.68;
   ctx.save();
   rr(bx + 4, by + 7, bw, bh, 20); ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fill();
   rr(bx, by, bw, bh, 20); ctx.fillStyle = '#EAF6FF'; ctx.fill();
@@ -847,7 +887,16 @@ function drawHouseCam(){
   ctx.fillText('HOUSE CAM', bx + 34, by + 20);
   ctx.textAlign = 'right'; ctx.fillStyle = '#FFD200';
   ctx.fillText(S.shootout ? 'SHOOTOUT' : 'END ' + S.end + ' / ' + ENDS, bx + bw - 14, by + 20);
-  ctx.textAlign = 'center';
+  // live counting readout along the inset footer
+  const liveScore = endScore();
+  rr(bx, by + bh - 30, bw, 30, 15); ctx.fillStyle = '#14213D'; ctx.fill();
+  ctx.fillRect(bx, by + bh - 30, bw, 15);
+  ctx.font = '900 13px system-ui,sans-serif'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillText(liveScore.team
+    ? 'COUNTING: ' + (liveScore.team === 'red' ? 'YOU' : 'BLUE') + ' × ' + liveScore.points +
+      '  ·  STONE ' + Math.min(STONES_PER, S.thrown.red + (S.turn === 'red' ? 1 : 0)) + '/' + STONES_PER
+    : 'HOUSE EMPTY — DRAW TO THE BUTTON', bx + bw / 2, by + bh - 10);
 }
 function draw(){
   ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1053,6 +1102,15 @@ function demoScene(kind){
   } else if (kind === 'house'){
     S.mode = 'aim'; S.aim.angle = 0.145; S.aim.power = 0.40; S.aim.curl = -1;
     setMessage('Your stone 5 of 6 — hammer!');
+  } else if (kind === 'end'){
+    S.score = { red: 5, blue: 2 }; S.hammer = 'blue';
+    S.endScores = [{ team: 'red', points: 3 }, { team: 'blue', points: 2 }, { team: 'red', points: 2 }];
+    S.mode = 'endSummary'; show('endOv');
+    document.getElementById('endSub').textContent = 'END 3 COMPLETE · 5 — 2';
+    document.getElementById('endTitle').textContent = '🎉 You score 2!';
+    document.getElementById('endTable').innerHTML = scoreTableHTML();
+    document.getElementById('endText').textContent = 'Blue has hammer in the next end.';
+    document.getElementById('nextBtn').textContent = 'END 4 →';
   } else { S.mode = 'title'; show('titleOv'); }
   syncHUD(); syncDeck();
 }
